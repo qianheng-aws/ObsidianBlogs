@@ -1,0 +1,1 @@
+Represents a block that contains a sequence of expressions where variables can be defined.

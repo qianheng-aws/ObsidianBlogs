@@ -1,0 +1,1 @@
+Validates the parse tree of a SQL statement - [[SqlNode]], and provides semantic information about the parse tree.

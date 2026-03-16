@@ -1,0 +1,1 @@
+ Enumerates the possible types of {@link [[SqlNode]]}.

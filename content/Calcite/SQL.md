@@ -1,0 +1,2 @@
+#basic
+SQL (Structured Query Language) is a standardized programming language used for managing and manipulating relational databases. It's an essential tool for database administrators, developers, and data analysts.

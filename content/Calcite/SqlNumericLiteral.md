@@ -1,0 +1,1 @@
+Extends from [[SqlLiteral]],  A numeric SQL literal.

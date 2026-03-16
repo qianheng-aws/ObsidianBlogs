@@ -1,0 +1,1 @@
+HyperLogLog (HLL) is a probabilistic data structure and algorithm used for cardinality estimation. Cardinality refers to the count of distinct elements in a set. HyperLogLog can estimate the cardinality of large data sets with reasonable accuracy while using a relatively small amount of memory.
