@@ -1,3 +1,7 @@
+---
+publish: true
+tags: [database, OLAP]
+---
 #olap
 [GitHub](https://github.com/duckdb/duckdb)
 

@@ -1,1 +1,0 @@
-https://www.cidrdb.org/cidr2005/papers/P19.pdf

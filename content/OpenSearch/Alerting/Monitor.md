@@ -1,1 +1,0 @@
-Job that runs on a defined schedule and queries OpenSearch indexes. The results of these queries are then used as input for one or more triggers. 

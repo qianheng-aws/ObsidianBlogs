@@ -1,3 +1,0 @@
-https://www.alibabacloud.com/help/en/sls/product-overview/what-is-log-service?spm=a2c63.p38356.0.0.43261e884kDvg9
-
-Simple Log Service is a cloud-native observability and analytics platform that provides large-scale, low-cost, and real-time services to process multiple types of data such as logs, metrics, and traces. Simple Log Service allows you to collect, transform, query, analyze, visualize, ship, and consume data. You can also configure alert rules in the console. Simple Log Service helps you improve digital capabilities in R&D, O&M, and data security.

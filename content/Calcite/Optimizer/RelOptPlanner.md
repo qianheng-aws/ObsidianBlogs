@@ -1,2 +1,0 @@
-#calcite 
-A <code>RelOptPlanner</code> is a query optimizer: it transforms a relational  expression into a semantically equivalent relational expression, according to  a given set of rules and a cost model

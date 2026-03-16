@@ -1,1 +1,0 @@
-Extends from [[SqlNode]], is a constant. It is, appropriately, immutable.

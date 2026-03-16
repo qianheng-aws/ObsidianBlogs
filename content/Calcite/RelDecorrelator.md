@@ -1,1 +1,0 @@
-RelDecorrelator replaces all correlated expressions (corExp) in a relational  expression (RelNode) tree with non-correlated expressions that are produced from joining the RelNode that produces the corExp with the RelNode that references it.

@@ -1,1 +1,0 @@
- Declaration of a class  in [[Linq4j]]
