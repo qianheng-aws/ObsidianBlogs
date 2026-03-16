@@ -5,7 +5,7 @@ tags: [claude-code, LLM]
 #claude-code
 https://github.com/shanraisshan/claude-code-best-practice?tab=readme-ov-file
 
-和我让Claude code自己调研生成的 [[claude-code-technical-research]] 类似，这个项目的目的是介绍 [[Claude Code Best Practice]] 的工作基础概念，工作流程，以及提供普适的开发和使用tips。
+和我让Claude code自己调研生成的 [[Claude Code 技术调研文档]] 类似，这个项目的目的是介绍 [[Claude Code Best Practice]] 的工作基础概念，工作流程，以及提供普适的开发和使用tips。
 
 ## Lesson and Learn
 - 它没有止步于一个CC的调研文档，而是围绕CC提供了更多的best practice，甚至自闭环落地成claude code的skills，能够真正的提供帮助和解决实际问题，最终形成一个github项目

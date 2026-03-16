@@ -1,12 +1,10 @@
-#!/bin/bash
+#!/bin/sh
 # Sync published Obsidian notes to Quartz content directory
 #
 # Only copies notes with "publish: true" in their YAML frontmatter.
 # Also copies referenced images/resources.
 #
 # Usage: ./sync.sh [vault_path]
-
-set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 VAULT_PATH="${1:-/Users/qianheng/Documents/Obsidian-Vaults/Obs-OpenSearch}"
@@ -25,11 +23,14 @@ echo ""
 find "$CONTENT_DIR" -name "*.md" -not -name "index.md" -delete 2>/dev/null || true
 find "$CONTENT_DIR" -type d -empty -delete 2>/dev/null || true
 
+# Use temp file to list all markdown files (avoids bash-only process substitution)
+tmpfile=$(mktemp)
+find "$VAULT_PATH" -name "*.md" -type f > "$tmpfile"
+
 synced=0
 skipped=0
 
-# Scan all markdown files in vault
-while IFS= read -r -d '' file; do
+while IFS= read -r file; do
     # Get relative path from vault root
     rel_path="${file#$VAULT_PATH/}"
 
@@ -40,37 +41,37 @@ while IFS= read -r -d '' file; do
     esac
 
     # Check if file has "publish: true" in YAML frontmatter
-    # Frontmatter is between the first two "---" lines
-    if head -20 "$file" | awk '/^---$/{if(n++) exit; next} n' | grep -qi '^\s*publish:\s*true\s*$'; then
+    if head -20 "$file" | awk '/^---$/{if(n++) exit; next} n' | grep -qi 'publish:.*true'; then
         # Create target directory
         target_dir="$CONTENT_DIR/$(dirname "$rel_path")"
         mkdir -p "$target_dir"
 
         # Copy the file
         cp "$file" "$CONTENT_DIR/$rel_path"
-        echo -e "  ${GREEN}+${NC} $rel_path"
+        printf "  ${GREEN}+${NC} %s\n" "$rel_path"
         synced=$((synced + 1))
 
         # Find and copy referenced images (Obsidian ![[img]] and markdown ![](img))
-        { grep -oE '!\[\[[^]]+\.(png|jpg|jpeg|gif|svg|webp)\]\]|!\[[^]]*\]\([^)]+\.(png|jpg|jpeg|gif|svg|webp)\)' "$file" 2>/dev/null || true; } | \
+        grep -oE '!\[\[[^]]+\.(png|jpg|jpeg|gif|svg|webp)\]\]|!\[[^]]*\]\([^)]+\.(png|jpg|jpeg|gif|svg|webp)\)' "$file" 2>/dev/null | \
         sed -E 's/.*!?\[\[([^]]+)\]\].*/\1/; s/.*\]\(([^)]+)\).*/\1/' | while IFS= read -r img; do
-            # Search for the image in the vault
             img_path=$(find "$VAULT_PATH" -name "$(basename "$img")" -type f 2>/dev/null | head -1)
             if [ -n "$img_path" ]; then
                 img_rel="${img_path#$VAULT_PATH/}"
                 img_target_dir="$CONTENT_DIR/$(dirname "$img_rel")"
                 mkdir -p "$img_target_dir"
                 cp "$img_path" "$CONTENT_DIR/$img_rel"
-                echo -e "  ${GREEN}  └─${NC} $img_rel (image)"
+                printf "  ${GREEN}  └─${NC} %s (image)\n" "$img_rel"
             fi
         done
     else
         skipped=$((skipped + 1))
     fi
-done < <(find "$VAULT_PATH" -name "*.md" -type f -print0)
+done < "$tmpfile"
+
+rm -f "$tmpfile"
 
 echo ""
-echo -e "${GREEN}Synced: $synced notes${NC}"
-echo -e "${YELLOW}Skipped: $skipped notes (no publish: true)${NC}"
+printf "${GREEN}Synced: %d notes${NC}\n" "$synced"
+printf "${YELLOW}Skipped: %d notes (no publish: true)${NC}\n" "$skipped"
 echo ""
 echo "Done. Run 'npx quartz build --serve' to preview, or commit & push to deploy."
